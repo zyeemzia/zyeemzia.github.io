@@ -625,7 +625,7 @@ small { font-size: max(12px, .85em); }
 <script src="https://ai.zyeemzia.com/widget.js" defer></script>
 </head>
 <body>
-    <button id="themeToggle" class="theme-toggle-btn" title="Toggle Light/Dark Mode">
+    <button id="themeToggle" class="theme-toggle-btn" type="button" title="Switch light or dark theme" aria-label="Switch light or dark theme">
         <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
@@ -1122,9 +1122,12 @@ small { font-size: max(12px, .85em); }
         const themeBtn = document.getElementById('themeToggle');
         const bodyElement = document.body;
 
-        if(localStorage.getItem('matrixTheme') === 'dark') {
+        const savedTheme = localStorage.getItem('matrixTheme');
+        if(savedTheme === 'dark' || (!savedTheme && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) {
             bodyElement.classList.add('dark-mode');
         }
+        const labelTheme = () => { const d = bodyElement.classList.contains('dark-mode'); themeBtn.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme'); themeBtn.title = themeBtn.getAttribute('aria-label'); };
+        labelTheme();
 
         themeBtn.addEventListener('click', () => {
             bodyElement.classList.toggle('dark-mode');
@@ -1134,6 +1137,7 @@ small { font-size: max(12px, .85em); }
             } else {
                 localStorage.setItem('matrixTheme', 'light');
             }
+            labelTheme();
         });
     </script>
     <script src="transmit.js?v=3" defer></script>

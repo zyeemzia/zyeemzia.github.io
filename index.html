@@ -124,6 +124,7 @@ small { font-size: max(12px, .85em); }
         .slate-accent:hover { box-shadow: 0 10px 25px -5px rgba(100, 116, 139, 0.15); border-color: rgba(100, 116, 139, 0.4); }
         .crimson-accent:hover { box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); }
         .olive-accent:hover { box-shadow: 0 10px 25px -5px rgba(132, 154, 52, 0.18); border-color: rgba(132, 154, 52, 0.45); }
+        .teal-accent:hover { box-shadow: 0 10px 25px -5px rgba(13, 148, 136, 0.18); border-color: rgba(13, 148, 136, 0.45); }
 
         .app-card h2 { margin-top: 0; margin-bottom: 12px; font-size: 24px; font-weight: 700; letter-spacing: 0.5px; }
         .amber-accent h2 { color: #f59e0b; }
@@ -132,6 +133,7 @@ small { font-size: max(12px, .85em); }
         .slate-accent h2 { color: #64748b; }
         .crimson-accent h2 { color: #ef4444; }
         .olive-accent h2 { color: #6b7f2a; }
+        .teal-accent h2 { color: #0d9488; }
 
         .app-card p { color: #64748b; font-size: 16px; font-weight: 500; margin-bottom: 25px; flex-grow: 1; transition: color 0.3s ease; }
 
@@ -160,6 +162,7 @@ small { font-size: max(12px, .85em); }
         .slate-accent .link-btn { color: #64748b; }
         .crimson-accent .link-btn { color: #ef4444; }
         .olive-accent .link-btn { color: #6b7f2a; }
+        .teal-accent .link-btn { color: #0d9488; }
         .link-btn:hover { opacity: 0.7; }
         .card-footer { flex-wrap: wrap; gap: 12px 16px; }
         .legal-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
@@ -172,6 +175,18 @@ small { font-size: max(12px, .85em); }
         }
         .play-badge:hover { transform: scale(1.05); }
         .play-badge img { height: 100%; width: auto; }
+
+        /* Web apps: open straight in the browser, no store needed. */
+        .web-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            height: 40px; padding: 0 16px; border-radius: 8px;
+            background: linear-gradient(135deg, #0c2838, #0d6e6e); color: #fff;
+            font-weight: 700; font-size: 13px; letter-spacing: 0.8px; text-transform: uppercase; text-decoration: none;
+            border: 1px solid rgba(255, 193, 64, 0.55);
+            transition: transform 0.2s ease;
+        }
+        .web-badge:hover { transform: scale(1.05); }
+        .web-badge svg { width: 18px; height: 18px; flex: none; }
 
         /* Status badge shown in place of the Play Store badge until an app's
            public listing goes live. */
@@ -416,6 +431,8 @@ small { font-size: max(12px, .85em); }
         body.dark-mode .app-card.crimson-accent:hover { box-shadow: 0 10px 25px -5px rgba(248, 113, 113, 0.15); border-color: rgba(248, 113, 113, 0.4); }
         body.dark-mode .app-card.olive-accent:hover { box-shadow: 0 10px 25px -5px rgba(181, 196, 99, 0.15); border-color: rgba(181, 196, 99, 0.4); }
         body.dark-mode .olive-accent h2, body.dark-mode .olive-accent .link-btn { color: #b5c463; }
+        body.dark-mode .app-card.teal-accent:hover { box-shadow: 0 10px 25px -5px rgba(45, 212, 191, 0.15); border-color: rgba(45, 212, 191, 0.4); }
+        body.dark-mode .teal-accent h2, body.dark-mode .teal-accent .link-btn { color: #2dd4bf; }
 
         body.dark-mode .testing-badge { color: #94a3b8; border-color: #475569; }
 
@@ -794,6 +811,20 @@ small { font-size: max(12px, .85em); }
                         <img alt="Get it on Google Play" src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"/>
                     </a>
                 </div>
+
+            <div class="app-card teal-accent">
+                <div>
+                    <h2>Military Weather</h2>
+                    <p>Tactical weather for any place on Earth, right in your browser. A 7-day tactical forecast with a 24-hour chart, rain rate and a 2-hour rain nowcast, live METAR from the nearest airfields, BMNT/EENT, sun and moon, night-vision planning, global radar and satellite maps, and tropical cyclones worldwide. Installable, free and ad-free.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="legal-links"><a class="link-btn" href="https://militaryweatherweb.zyeemzia.com/" target="_blank" rel="noopener">Web App · No Install Needed</a></span>
+                    <a href="https://militaryweatherweb.zyeemzia.com/" class="web-badge" target="_blank" rel="noopener" aria-label="Open Military Weather web app">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#ffc140" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+                        Open Web App
+                    </a>
+                </div>
+            </div>
             </div>
 
         </div>
@@ -1062,10 +1093,10 @@ small { font-size: max(12px, .85em); }
         <section class="academy" id="zbz" aria-labelledby="zbzTitle">
             <div class="ac-eyebrow">Play Instantly</div>
             <h2 class="ac-title" id="zbzTitle">ZBZGames™ Arcade</h2>
-            <p class="ac-lead">Twenty-two original games from the ZBZGames™ studio that open in a second in any browser: arcade runs like Orbit Dash and Neon Lanes, brain teasers like Word Forge, Slide Shift and Hue Hunter, and a safe Kids corner where children learn Bangla, Arabic and English letters and numbers with real voice and finger tracing, plus Memory Stars, Echo Lights and Mole Patrol. No download, no sign-up, no ads, and it installs to play offline.</p>
+            <p class="ac-lead">134 original games from the ZBZGames™ studio that open in a second in any browser: arcade runs like Orbit Dash and Neon Lanes, puzzles, mazes, strategy, 3D and geography games, brain teasers like Word Forge, Slide Shift and Hue Hunter, and a safe Kids corner where children learn Bangla, Arabic and English letters and numbers with real voice and finger tracing, plus Memory Stars, Echo Lights and Mole Patrol. No download, no sign-up, no ads, and it installs to play offline.</p>
             <div class="ac-stats">
-                <div><b>22</b><span>Original games</span></div>
-                <div><b>12</b><span>For kids</span></div>
+                <div><b>134</b><span>Original games</span></div>
+                <div><b>29</b><span>For kids</span></div>
                 <div><b>0</b><span>Ads or sign-ups</span></div>
                 <div><b>100%</b><span>Free to play</span></div>
             </div>
